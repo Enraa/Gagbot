@@ -28,8 +28,6 @@ function generateConfigModal(interaction, menuset = "General", page, statustext)
 
 		keys.forEach(async (k) => {
 			if (configoptions[menuset][k].menutype == "choice") {
-				console.log(configoptions[menuset][k].choices);
-				console.log(k);
 				if (configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId,interaction.user.id,k))==null) {
 					setOption(interaction.guildId,interaction.user.id,k,configoptions[menuset][k].default);
 				}
