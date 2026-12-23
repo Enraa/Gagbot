@@ -481,46 +481,37 @@ async function appendCollarEffects(msg, outtext, msgTreeMods) {
         statsAddCounter(msg.guild.id, msg.member.id, "timesshocked")
         markForSave("userstats");
         try {
-            if (getOption(msg.guild.id, msg.member.id, "pishockusername") && (typeof getOption(msg.guild.id, msg.member.id, "pishockusername") == "string") &&
-                getOption(msg.guild.id, msg.member.id, "pishockname") && (typeof getOption(msg.guild.id, msg.member.id, "pishockname") == "string") &&
-                getOption(msg.guild.id, msg.member.id, "pishockcode") && (typeof getOption(msg.guild.id, msg.member.id, "pishockcode") == "string") &&
-                getOption(msg.guild.id, msg.member.id, "pishockapikey") && (typeof getOption(msg.guild.id, msg.member.id, "pishockapikey") == "string")) {
+            if (getOption(msg.guild.id, msg.member.id, "xtoysapikey") && (typeof getOption(msg.guild.id, msg.member.id, "xtoysapikey") == "string"))
+                 {
                     const apiKey = getOption(
 			    	msg.guild.id,
 			    	msg.member.id,
-			    	"pishockapikey"
+			    	"xtoysapikey"
 		    );
-		    const shockerId = getOption(
-			    	msg.guild.id,
-			    	msg.member.id,
-			    	"pishockid"
-		    );
-		    const operation = Number(
+		    const operation = String(
 			    getOption(
 				    msg.guild.id,
 				    msg.member.id,
-				    "pishockop"
-			    ) ?? 0
+				    "xtoysshockop"
+			    ) ?? "vibrate"
 		    );
 
 		    const reqdata = JSON.stringify({
-			    AgentName: "Gagbot",
-			    Operation: operation,
-			    Duration: 2000,
-			    Intensity: 100,
-			    IntensityAsPercentage: false,
+			    action: operation ,
+			    time: 2,
+			    intensity: 100,
+			    freq: 440
 		    });
 			
-		   fetch(`https://api.pishock.com/Shockers/OperateById/${shockerId}`, {
+		   fetch(`https://webhook.xtoys.app/${apiKey}`, {
 			method: 'POST', // Specifying the method
                         headers: {
-				"X-PiShock-Api-Key": apiKey,  
 				"Content-Type": 'application/json', // Specifying content type as JSON
                         },
                         body: reqdata, // Stringifying the JSON body
                     })
                     .then(async (response) =>{ 
-			    console.log(`PiShock HTTP: ${response.status} ${response.statusText}`);// Parsing the JSON response
+			    console.log(`XToys HTTP: ${response.status} ${response.statusText}`);// Parsing the JSON response
 			    if (response.status != 204){
 				    console.log(await response.text());
 			    }
