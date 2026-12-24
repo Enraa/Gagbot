@@ -509,7 +509,7 @@ module.exports = {
                 xtoysapikey: "XToys API key"
             }[optionparts[3]];
 
-            await interaction.reply({content: `Updated ${displayName}.`,flags: MessageFlags.Ephemeral
+            await interaction.reply({content: `Updated ${displayName} to **${choiceinput}**.`,flags: MessageFlags.Ephemeral
             });
             if(process.recentinteraction){
                 if(process.recentinteraction[interaction.user.id]?.timestamp + 895000 > performance.now()){

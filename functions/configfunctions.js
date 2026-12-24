@@ -28,11 +28,14 @@ function generateConfigModal(interaction, menuset = "General", page, statustext)
 
 		keys.forEach(async (k) => {
 			if (configoptions[menuset][k].menutype == "choice") {
-				if (configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId,interaction.user.id,k))==null) {
+                // If the option doesn't exist or the choice is invalid...
+				if ((configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId,interaction.user.id,k)) == null) ||
+                    (configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId, interaction.user.id, k))?.helptext) == undefined) {
+                    console.log(`Reverting choice for ${interaction.user.id} ${k} to default because ${getOption(interaction.guildId, interaction.user.id, k)} is invalid or missing helptext.`)
 					setOption(interaction.guildId,interaction.user.id,k,configoptions[menuset][k].default);
 				}
 				let buttonsection = new SectionBuilder()
-					.addTextDisplayComponents((textdisplay) => textdisplay.setContent(`## ${configoptions[menuset][k].name}\n${configoptions[menuset][k].desc}\n-# ‎   ⤷ ${(configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId, interaction.user.id, k))?.helptext).slice(0,300)}`))
+					.addTextDisplayComponents((textdisplay) => textdisplay.setContent(`## ${configoptions[menuset][k].name}\n${configoptions[menuset][k].desc}\n-# ‎   ⤷ ${(configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId, interaction.user.id, k))?.helptext ?? "[Error - Missing Description]").slice(0,300)}`))
 					.setButtonAccessory((button) =>
 						button
 							.setCustomId(`config_pageopt_${menuset}_${page}_${k}`)

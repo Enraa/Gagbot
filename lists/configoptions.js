@@ -409,7 +409,7 @@ const configoptions = {
     "XToys Config": {
 	xtoysapikey: {
 			name: "XToys Shocker Configuration - Webhook Key",
-			desc: "Set the shocker's Webhook Key:",
+			desc: "The Xtoys Script can be installed from https://xtoys.app/scripts/naitro2010-discord-gagbot\nSet the shocker's Webhook Key:",
 			descmodal: "Copy-paste the Webhook Key:",
 			choices: [
 				{
@@ -468,6 +468,59 @@ const configoptions = {
 			],
 			menutype: "choice",
 			default: "vibrate",
+			disabled: () => {
+				return false;
+			}, // if true, button is greyed out
+		},
+        xtoysshocklength: {
+			name: "XToys Action Length",
+			desc: "How long should an action last for?",
+			choices: [
+				{
+					name: "1s",
+					helptext: "Action for 1 second",
+					select_function: (serverID, userID) => { return true },
+					value: 1,
+					style: ButtonStyle.Secondary,
+				},
+				{
+					name: "2s",
+					helptext: `Action for 2 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 2,
+					style: ButtonStyle.Secondary,
+				},
+                {
+					name: "3s",
+					helptext: `Action for 3 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 3,
+					style: ButtonStyle.Secondary,
+				},
+                {
+					name: "5s",
+					helptext: `Action for 5 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 5,
+					style: ButtonStyle.Secondary,
+				},
+                {
+					name: "10s",
+					helptext: `Action for 10 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 10,
+					style: ButtonStyle.Danger,
+				},
+                {
+					name: "15s",
+					helptext: `Action for 15 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 15,
+					style: ButtonStyle.Danger,
+				},
+			],
+			menutype: "choice",
+			default: 1,
 			disabled: () => {
 				return false;
 			}, // if true, button is greyed out

@@ -142,12 +142,14 @@ async function shockUser(serverID, user) {
         		const apiKey = getOption(serverID, user, "xtoysapikey");
 			const operation = String(getOption(serverID, user, "xtoysshockop") ?? "vibrate");
 			
-			const reqdata = JSON.stringify({
-				action: operation,
-				time: 2,
-				intensity: 100,
-				freq: 440
-			});
+			let operationlength = getOption(serverID, user, "xtoysshocklength") ?? 2
+
+		    const reqdata = JSON.stringify({
+			    action: operation ,
+			    time: operationlength,
+			    intensity: 100,
+			    freq: 440
+		    });
 			fetch(
 				`https://webhook.xtoys.app/${apiKey}`,
 				{

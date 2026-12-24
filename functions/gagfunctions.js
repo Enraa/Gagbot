@@ -496,9 +496,11 @@ async function appendCollarEffects(msg, outtext, msgTreeMods) {
 			    ) ?? "vibrate"
 		    );
 
+            let operationlength = getOption(msg.guild.id, msg.member.id, "xtoysshocklength") ?? 2
+
 		    const reqdata = JSON.stringify({
 			    action: operation ,
-			    time: 2,
+			    time: operationlength,
 			    intensity: 100,
 			    freq: 440
 		    });
