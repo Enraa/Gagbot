@@ -136,26 +136,25 @@ function rollPatChance(serverID, user, target) {
  ********/
 async function shockUser(serverID, user) {
     	traceFirstParam(arguments[0]);
-    	try {
-		if (getOption(serverID, user, "pishockid") && (typeof getOption(serverID, user, "pishockid") == "string") &&
-			getOption(serverID, user, "pishockapikey") && (typeof getOption(serverID, user, "pishockapikey") == "string")) {
-        		const apiKey = getOption(serverID, user, "pishockapikey");
-			const shockerId = getOption(serverID, user, "pishockid");
-			const operation = Number(getOption(serverID, user, "pishockop") ?? 0);
+	try {
+		
+		if (getOption(serverID, user, "xtoysapikey") && (typeof getOption(serverID, user, "xtoysapikey") == "string")) {
+        		const apiKey = getOption(serverID, user, "xtoysapikey");
+			const operation = String(getOption(serverID, user, "xtoysshockop") ?? "vibrate");
 			
-			const reqdata = JSON.stringify({
-				AgentName: "Gagbot",
-				Operation: operation,
-				Duration: 2000,
-				Intensity: 100,
-				IntensityAsPercentage: false,
-			});
+			let operationlength = getOption(serverID, user, "xtoysshocklength") ?? 2
+
+		    const reqdata = JSON.stringify({
+			    action: operation ,
+			    time: operationlength,
+			    intensity: 100,
+			    freq: 440
+		    });
 			fetch(
-				`https://api.pishock.com/Shockers/OperateById/${shockerId}`,
+				`https://webhook.xtoys.app/${apiKey}`,
 				{
 					method: "POST",
 					headers: {
-						"X-PiShock-Api-Key": apiKey,
 						"Content-Type":"application/json",
 					},
 					body: reqdata,
@@ -163,13 +162,13 @@ async function shockUser(serverID, user) {
 			)
 			.then(async (response)=>{
 				console.log(
-					`PiShock HTTP: ${response.status} ${response.statusText}`);
+					`XToys HTTP: ${response.status} ${response.statusText}`);
 				if(response.status !== 204){
 					console.log(await response.text());
 				}
 			})
     			.catch((err) => {
-        			console.log("PiShock Error:", err);
+        			console.log("XToys Error:", err);
     			});
 			} 
 		else{

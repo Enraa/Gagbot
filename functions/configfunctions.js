@@ -2,6 +2,7 @@ const { ButtonStyle, ActionRowBuilder, SectionBuilder, StringSelectMenuBuilder, 
 const fs = require("fs");
 const path = require("path");
 const { getOption } = require("./getters/config/getOption.js");
+const { setOption } = require("./setters/config/setOption.js");
 const { getServerCmdRefresh } = require("./getters/config/getServerCmdRefresh.js");
 const { getServerOption } = require("./getters/config/getServerOption.js");
 const { getBotOption } = require("./getters/config/getBotOption.js");
@@ -27,8 +28,14 @@ function generateConfigModal(interaction, menuset = "General", page, statustext)
 
 		keys.forEach(async (k) => {
 			if (configoptions[menuset][k].menutype == "choice") {
+                // If the option doesn't exist or the choice is invalid...
+				if ((configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId,interaction.user.id,k)) == null) ||
+                    (configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId, interaction.user.id, k))?.helptext) == undefined) {
+                    console.log(`Reverting choice for ${interaction.user.id} ${k} to default because ${getOption(interaction.guildId, interaction.user.id, k)} is invalid or missing helptext.`)
+					setOption(interaction.guildId,interaction.user.id,k,configoptions[menuset][k].default);
+				}
 				let buttonsection = new SectionBuilder()
-					.addTextDisplayComponents((textdisplay) => textdisplay.setContent(`## ${configoptions[menuset][k].name}\n${configoptions[menuset][k].desc}\n-# ‎   ⤷ ${(configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId, interaction.user.id, k))?.helptext).slice(0,300)}`))
+					.addTextDisplayComponents((textdisplay) => textdisplay.setContent(`## ${configoptions[menuset][k].name}\n${configoptions[menuset][k].desc}\n-# ‎   ⤷ ${(configoptions[menuset][k].choices.find((f) => f.value == getOption(interaction.guildId, interaction.user.id, k))?.helptext ?? "[Error - Missing Description]").slice(0,300)}`))
 					.setButtonAccessory((button) =>
 						button
 							.setCustomId(`config_pageopt_${menuset}_${page}_${k}`)
@@ -74,29 +81,6 @@ function generateConfigModal(interaction, menuset = "General", page, statustext)
 			}
 			//20261002
 			//M0N1KA'S TOY: Updating PiShock Device Selection Based On New API.
-			else if (configoptions[menuset][k].menutype == "choice_pishockdevice"){
-				const currentDevice = getOption(interaction.guildId,interaction.user.id,k);
-				const helpertext = currentDevice? `Select Device ID: **${currentDevice}**`:`*No PiShock Device Selected!*`;
-				let buttonsection = new SectionBuilder()
-							.addTextDisplayComponents((textdisplay)=>
-								textdisplay.setContent(`## ${configoptions[menuset][k].name}\n` +
-										       `${configoptions[menuset][k].desc}\n` +
-										       `-#	⤷ ${helpertext}`
-								)
-							)
-							.setButtonAccessory((button) =>
-								button.setCustomId(`config_pishockdevice_${menuset}_${page}_${k}`)
-								.setLabel("Choose Device")
-								.setStyle(ButtonStyle.Primary)
-								.setDisabled(
-									configoptions[menuset][k].disabled(
-										interaction.guildId,
-										interaction.user.id
-									)
-								)
-							);
-				pagecomponents.push(buttonsection);
-			}
 
 			if (configoptions[menuset][k].menutype == "choice_dollcolor") {
 				let buttonsection = new SectionBuilder()
@@ -288,8 +272,8 @@ function generateConfigModal(interaction, menuset = "General", page, statustext)
 		let menupageoptionsarr = [];
 		Object.keys(configoptions).forEach((k) => {
 			if ((k != "Server") && (k != "Bot")) {
-                if (k == "Pishock Config") {
-                    if ((getOption(interaction.guildId, interaction.user.id, "shockermodel") == "pishock")) {
+                if (k == "XToys Config") {
+                    if ((getOption(interaction.guildId, interaction.user.id, "shockermodel") == "xtoys")) {
                         let opt = new StringSelectMenuOptionBuilder().setLabel(k).setValue(`menuopt_${k}`);
 				        menupageoptionsarr.push(opt);
                     }

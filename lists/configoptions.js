@@ -382,7 +382,7 @@ const configoptions = {
         },
         shockermodel: {
 			name: "External Shocker",
-			desc: "Which Shock API to use? Choices include Pishock",
+			desc: "Which Shock API to use? Choices include XToys",
 			choices: [
 				{
 					name: "None",
@@ -392,10 +392,10 @@ const configoptions = {
 					style: ButtonStyle.Secondary,
 				},
 				{
-					name: "Pishock",
-					helptext: `Utilizing the Pishock API. Check menu choices for **Pishock Config**`,
+					name: "XToys",
+					helptext: `Utilizing the XToys API. Check menu choices for **XToys Config**`,
 					select_function: (serverID, userID) => { return true },
-					value: "pishock",
+					value: "xtoys",
 					style: ButtonStyle.Secondary,
 				},
 			],
@@ -406,38 +406,11 @@ const configoptions = {
 			}, // if true, button is greyed out
 		},
     },
-    "Pishock Config": {
-       	pishockid: {
-			name: "PiShocker Configuration - Device",
-			desc: "Select The PiShock Device The Bot Should Operate",
-			choices:[
-				{
-				 name: "Choose Device",
-				 helptext: "Selected Device ID: **",
-				 helptextnone: "*No PiShock Device Selected*",
-					select_function: (serverID, userID) => {
-						return false;
-					},
-				 value: "None",
-				 sytle: ButtonStyle.Primary,
-				},
-				],
-			textvaluedisplay: (val) => {
-				return `${val}**`;
-			},
-			menutype: "choice_pishockdevice",
-			default: (serverID, userID) => {
-				return ``;
-			},
-			disabled: () => {
-				return false;
-			},
-	},
-
-	pishockapikey: {
-			name: "Pishocker Configuration - API Key",
-			desc: "Set the shocker's API Key:",
-			descmodal: "Copy-paste the API Key:",
+    "XToys Config": {
+	xtoysapikey: {
+			name: "XToys Shocker Configuration - Webhook Key",
+			desc: "The Xtoys Script can be installed from https://xtoys.app/scripts/naitro2010-discord-gagbot\nSet the shocker's Webhook Key:",
+			descmodal: "Copy-paste the Webhook Key:",
 			choices: [
 				{
 					name: "Set API Key",
@@ -467,34 +440,87 @@ const configoptions = {
 				return false;
 			},
 		},
-        pishockop: {
-			name: "Pishocker Mode",
-			desc: "Which Mode should the Pishockers operate as?",
+        xtoysshockop: {
+			name: "XToys Shocker Mode",
+			desc: "Which Mode should the shocker operate as?",
 			choices: [
 				{
 					name: "Shock",
 					helptext: "Shock when triggered",
 					select_function: (serverID, userID) => { return true },
-					value: "0",
+					value: "shock",
 					style: ButtonStyle.Secondary,
 				},
 				{
 					name: "Vibrate",
 					helptext: `Vibrate when Triggered`,
 					select_function: (serverID, userID) => { return true },
-					value: "1",
+					value: "vibrate",
 					style: ButtonStyle.Secondary,
 				},
                 {
 					name: "Beep",
 					helptext: `Beep when Triggered`,
 					select_function: (serverID, userID) => { return true },
-					value: "2",
+					value: "beep",
 					style: ButtonStyle.Secondary,
 				},
 			],
 			menutype: "choice",
-			default: "0",
+			default: "vibrate",
+			disabled: () => {
+				return false;
+			}, // if true, button is greyed out
+		},
+        xtoysshocklength: {
+			name: "XToys Action Length",
+			desc: "How long should an action last for?",
+			choices: [
+				{
+					name: "1s",
+					helptext: "Action for 1 second",
+					select_function: (serverID, userID) => { return true },
+					value: 1,
+					style: ButtonStyle.Secondary,
+				},
+				{
+					name: "2s",
+					helptext: `Action for 2 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 2,
+					style: ButtonStyle.Secondary,
+				},
+                {
+					name: "3s",
+					helptext: `Action for 3 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 3,
+					style: ButtonStyle.Secondary,
+				},
+                {
+					name: "5s",
+					helptext: `Action for 5 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 5,
+					style: ButtonStyle.Secondary,
+				},
+                {
+					name: "10s",
+					helptext: `Action for 10 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 10,
+					style: ButtonStyle.Danger,
+				},
+                {
+					name: "15s",
+					helptext: `Action for 15 seconds`,
+					select_function: (serverID, userID) => { return true },
+					value: 15,
+					style: ButtonStyle.Danger,
+				},
+			],
+			menutype: "choice",
+			default: 1,
 			disabled: () => {
 				return false;
 			}, // if true, button is greyed out
