@@ -244,6 +244,9 @@ const delveroomchoices = {
                     if (!getGag(serverID, userID, "tape")) {
                         eligiblerestraints.push("tape")
                     }
+                    if (!getGag(serverID, userID, "glue")) {
+                        eligiblerestraints.push("glue")
+                    }
                     if (!getChastity(serverID, userID) && !getUserTags(serverID, userID).includes("chastity")) {
                         eligiblerestraints.push("chastitybelt")
                         if (getUserTags(serverID, userID, true).includes("chastity")) {
@@ -299,6 +302,10 @@ const delveroomchoices = {
                         if (choicerestraint == "stuff") {
                             assignGag(serverID, userID, "stuff", 5, userID);
                             extratextt = `${extratextt}\nThe Mimic equips a **Stuff Gag** on you!`
+                        }
+                        if (choicerestraint == "glue") {
+                            assignGag(serverID, userID, "glue", 5, userID);
+                            extratextt = `${extratextt}\nThe Mimic equips a **Glue Gag** on you!`
                         }
                         if (choicerestraint == "tape") {
                             assignGag(serverID, userID, "tape", 5, userID);

@@ -68,6 +68,18 @@ exports.texts_gag = {
                                 },
                                 {
                                     only: (t) => {
+                                        return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                    },
+                                    text: `USER_TAG adjusts USER_THEIR VAR_C3, removing the glue with solvent before applying some sticky glue over USER_THEIR face to keep USER_THEIR lips stuck together`,
+                                },
+                                {
+                                    only: (t) => {
+                                        return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                    },
+                                    text: `USER_TAG adjusts USER_THEIR VAR_C3, removing the glue with solvent before applying lots of extremely sticky glue over USER_THEIR lips and face to glue USER_THEIR mouth shut`,
+                                },                                
+                                {
+                                    only: (t) => {
                                         return t.c2.includes("tightly") && t.c3.includes("OTN");
                                     },
                                     text: `USER_TAG adjusts USER_THEIR VAR_C3, pulling the material VAR_C2 around USER_THEIR head and securing it!`,
@@ -97,6 +109,18 @@ exports.texts_gag = {
                                     },
                                     text: `USER_TAG adjusts USER_THEIR VAR_C3, unwinding the tape before wrapping a fresh roll VAR_C2 around USER_THEIR head and under USER_THEIR hair again.`,
                                 },
+                                {
+                                    only: (t) => {
+                                        return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                    },
+                                    text: `USER_TAG adjusts USER_THEIR VAR_C3, removing the glue with solvent before applying some sticky glue over USER_THEIR face to keep USER_THEIR lips stuck together`,
+                                },
+                                {
+                                    only: (t) => {
+                                        return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                    },
+                                    text: `USER_TAG adjusts USER_THEIR VAR_C3, removing the glue with solvent before applying lots of extremely sticky glue over USER_THEIR lips and face to glue USER_THEIR mouth shut`,
+                                },                                                                
                                 {
                                     only: (t) => {
                                         return t.c2.includes("tightly") && t.c3.includes("OTN");
@@ -129,6 +153,18 @@ exports.texts_gag = {
                             },
                             {
                                 only: (t) => {
+                                    return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG sucks in what breath USER_THEY can around USER_THEIR VAR_C4, before pressing applying some glue to USER_THEIR lips as a VAR_C3.`,
+                            },
+                            {
+                                only: (t) => {
+                                    return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG sucks in what breath USER_THEY can around USER_THEIR VAR_C4, before pressing applying lots of extremely sticky glue to USER_THEIR mouth as a VAR_C3.`,
+                            },                            
+                            {
+                                only: (t) => {
                                     return t.c3.includes("OTN");
                                 },
                                 text: `USER_TAG sucks in what breath USER_THEY can around USER_THEIR VAR_C4, before placing a VAR_C3 VAR_C2 over top of USER_THEIR gags, making it that much harder to breathe!`,
@@ -159,6 +195,18 @@ exports.texts_gag = {
                             },
                             text: `USER_TAG picks up a roll of tape, takes a deep breath, and then begins to wrap it VAR_C2 around USER_THEIR head and under USER_THEIR hair in a wraparound VAR_C3.`,
                         },
+                        {
+                            only: (t) => {
+                                return t.c2.includes("loosely") && t.c3.includes("Glue");
+                            },
+                            text: `USER_TAG picks up a tube of sticky glue, takes a deep breath, and then squeezes it out on USER_THEIR lips as a VAR_C3.`,
+                        },
+                        {
+                            only: (t) => {
+                                return t.c2.includes("tightly") && t.c3.includes("Glue");
+                            },
+                            text: `USER_TAG picks up a tube of extremely sticky glue, takes a deep breath, and then squeezes it on USER_THEIR lips as a VAR_C3.`,
+                        },                        
                         {
                             only: (t) => {
                                 return t.c3.includes("OTN");
@@ -194,6 +242,18 @@ exports.texts_gag = {
                                 },
                                 {
                                     only: (t) => {
+                                        return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                    },
+                                    text: `USER_TAG adjusts TARGET_TAG's VAR_C3, removing the glue from TARGET_TAG's lips with a solvent before adding glue to TARGET_THEIR lips again.`,
+                                },
+                                {
+                                    only: (t) => {
+                                        return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                    },
+                                    text: `USER_TAG adjusts TARGET_TAG's VAR_C3, removing the glue from TARGET_TAG's lips with a solvent before adding extremely sticky glue to TARGET_THEIR lips again.`,
+                                },
+                                {
+                                    only: (t) => {
                                         return t.c2.includes("tightly") && t.c3.includes("OTN");
                                     },
                                     text: `USER_TAG adjusts TARGET_TAG's VAR_C3, pulling the material VAR_C2 around TARGET_THEIR head and securing it!`,
@@ -220,6 +280,18 @@ exports.texts_gag = {
                                     },
                                     text: `USER_TAG adjusts TARGET_TAG's VAR_C3, unwinding the tape before wrapping a fresh roll VAR_C2 around TARGET_THEIR head and under TARGET_THEIR hair again.`,
                                 },
+                                {
+                                    only: (t) => {
+                                        return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                    },
+                                    text: `USER_TAG adjusts TARGET_TAG's VAR_C3, removing the glue from TARGET_TAG's lips with a solvent before adding glue to TARGET_THEIR lips again.`,
+                                },
+                                {
+                                    only: (t) => {
+                                        return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                    },
+                                    text: `USER_TAG adjusts TARGET_TAG's VAR_C3, removing the glue from TARGET_TAG's lips with a solvent before adding extremely sticky glue to TARGET_THEIR lips again.`,
+                                },                                
                                 {
                                     only: (t) => {
                                         return t.c2.includes("tightly") && t.c3.includes("OTN");
@@ -249,6 +321,18 @@ exports.texts_gag = {
                                 },
                                 text: `USER_TAG applies a VAR_C3 over TARGET_TAG's VAR_C4, winding a roll of tape VAR_C2 around TARGET_THEIR head and under TARGET_THEIR hair.`,
                             },
+                            {
+                                only: (t) => {
+                                    return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG applies a VAR_C3 to TARGET_TAG's VAR_C4, keeping VAR_C4 stuck to TARGET_THEIR lips.`,
+                            },
+                            {
+                                only: (t) => {
+                                    return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG applies an extremely sticky VAR_C3 to TARGET_TAG's VAR_C4, keeping VAR_C4 stuck to TARGET_THEIR lips.`,
+                            },                            
                             {
                                 only: (t) => {
                                     return t.c3.includes("OTN");
@@ -286,6 +370,18 @@ exports.texts_gag = {
                             },
                             {
                                 only: (t) => {
+                                    return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG places a finger gently on TARGET_TAG's lips and waits for them to stop talking before gently squeezing a tube of glue over TARGET_THEIR mouth, sealing it shut.`,
+                            },
+                            {
+                                only: (t) => {
+                                    return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG places a finger gently on TARGET_TAG's lips and waits for them to stop talking before gently squeezing a tube of extremely sticky glue over TARGET_THEIR mouth, sealing it shut.`,
+                            },                            
+                            {
+                                only: (t) => {
                                     return t.c3.includes("OTN");
                                 },
                                 text: `USER_TAG holds up a VAR_C3, gently massaging TARGET_TAG's lips before placing it VAR_C2 over them, securing the straps behind TARGET_THEIR head.`,
@@ -309,6 +405,18 @@ exports.texts_gag = {
                             },
                             {
                                 only: (t) => {
+                                    return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG pinches TARGET_TAG's lips shut before sealing them with a tube of glue.`,
+                            },
+                            {
+                                only: (t) => {
+                                    return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG pinches TARGET_TAG's lips shut before sealing them with a tube of extremely sticky glue.`,
+                            },                            
+                            {
+                                only: (t) => {
                                     return t.c3.includes("OTN");
                                 },
                                 text: `USER_TAG uses a hand to cover TARGET_TAG's lips and silence TARGET_THEIR protest *forcefully* before covering them with a VAR_C3 and pulling the straps VAR_C2 behind TARGET_THEIR head!`,
@@ -330,6 +438,18 @@ exports.texts_gag = {
                                 },
                                 text: `USER_TAG taps on TARGET_TAG's lips, silently suggesting they keep them closed before VAR_C2 winding a roll of tape around TARGET_THEIR head to form a VAR_C3.`,
                             },
+                            {
+                                only: (t) => {
+                                    return t.c2.includes("loosely") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG taps on TARGET_TAG's lips, silently suggesting they keep them closed before sealing them with a tube of glue.`,
+                            },
+                            {
+                                only: (t) => {
+                                    return t.c2.includes("tightly") && t.c3.includes("Glue");
+                                },
+                                text: `USER_TAG taps on TARGET_TAG's lips, silently suggesting they keep them closed before sealing them with a tube of extremely sticky glue.`,
+                            },                            
                             {
                                 only: (t) => {
                                     return t.c3.includes("OTN");
